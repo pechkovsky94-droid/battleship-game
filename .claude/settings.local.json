@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open http://localhost:4200)",
+      "Bash(lsof -ti:4200)",
+      "Bash(xargs kill -9)",
+      "Bash(npm start)",
+      "Bash(npx ng build --no-progress)",
+      "Bash(git init)",
+      "Bash(git remote add origin https://github.com/pechkovsky94-droid/battleship-game.git)",
+      "Bash(npx ng build --base-href /battleship-game/ --no-progress)",
+      "Bash(git branch -m main)",
+      "Bash(git add .)",
+      "Bash(git commit -m \"Initial commit: Battleship game\")",
+      "Bash(git config user.email \"pechkovsky94-droid@users.noreply.github.com\")",
+      "Bash(git config user.name \"pechkovsky94-droid\")"
+    ]
+  }
+}

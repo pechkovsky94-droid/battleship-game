@@ -1,0 +1,165 @@
+<!-- PLACEMENT PHASE -->
+@if (isPlacementPhase()) {
+  <div class="game-container placement-phase">
+    <div class="phase-header">
+      <div class="phase-title">[ РАССТАНОВКА КОРАБЛЕЙ ]</div>
+      <div class="player-indicator">
+        <span class="player-badge">ИГРОК {{ placementPlayer().id }}</span>
+        <span class="player-name">{{ placementPlayer().name }}</span>
+      </div>
+    </div>
+
+    <div class="message-bar">
+      <span class="msg-icon">►</span>
+      <span>{{ state().message }}</span>
+    </div>
+
+    <div class="placement-layout">
+      <div class="placement-board-area">
+        <app-board
+          [board]="placementPlayer().board"
+          [ships]="placementPlayer().ships"
+          [isEnemyBoard]="false"
+          [isInteractive]="true"
+          [previewCells]="previewCells()"
+          [label]="'ВАШЕ ПОЛЕ - ИГРОК ' + placementPlayer().id"
+          (cellClick)="onPlacementCellClick($event)"
+          (cellHover)="onPlacementHover($event)"
+          (cellLeave)="onPlacementLeave()" />
+      </div>
+
+      <div class="placement-controls">
+        <div class="control-panel">
+          <div class="panel-header">[ УПРАВЛЕНИЕ ]</div>
+
+          @if (currentPlacingShipInfo(); as info) {
+            <div class="placing-ship-info">
+              <div class="info-label">Размещаем:</div>
+              <div class="ship-display">
+                <div class="ship-cells">
+                  @for (i of [].constructor(info.ship.size); track $index) {
+                    <span class="ship-cell">■</span>
+                  }
+                </div>
+                <div class="ship-size-label">{{ info.ship.size }}-палубный</div>
+              </div>
+              <div class="progress-info">
+                Осталось: {{ info.remaining }} / {{ info.total }}
+              </div>
+            </div>
+          }
+
+          <div class="orientation-section">
+            <button class="retro-btn orient-btn" (click)="toggleOrientation()">
+              [R] {{ getOrientationLabel() }}
+            </button>
+          </div>
+
+          <button class="retro-btn auto-btn" (click)="autoPlace()">
+            ⚡ АВТОРАССТАНОВКА
+          </button>
+
+          <div class="ships-queue">
+            <div class="queue-header">Очередь кораблей:</div>
+            @for (ship of remainingShips(); track ship.id) {
+              <div class="queue-item" [class.current]="ship === currentPlacingShip()">
+                <span class="q-cells">
+                  @for (i of [].constructor(ship.size); track $index) {■}
+                </span>
+                <span class="q-size">{{ ship.size }}кл.</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="placed-count">
+          Размещено: {{ placedShipsCount() }} / {{ placementPlayer().ships.length }}
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- BATTLE PHASE -->
+@if (isBattlePhase()) {
+  <div class="game-container battle-phase">
+    <div class="phase-header">
+      <div class="phase-title">[ МОРСКОЙ БОЙ ]</div>
+      <div class="turn-indicator">
+        <span class="blink-slow">▮</span>
+        ХОД: <span class="player-badge">ИГРОК {{ currentPlayer().id }}</span>
+        <span class="blink-slow">▮</span>
+      </div>
+    </div>
+
+    <div class="message-bar" [class.hit-msg]="state().message.includes('ПОПАДАНИЕ') || state().message.includes('ПОТОПЛЕН')">
+      <span class="msg-icon">►</span>
+      <span>{{ state().message }}</span>
+    </div>
+
+    <!-- Battle boards -->
+    <div class="battle-layout">
+      <div class="board-section enemy-section">
+        <app-board
+          [board]="currentPlayer().shotsBoard"
+          [ships]="[]"
+          [isEnemyBoard]="true"
+          [isInteractive]="true"
+          [label]="'ПОЛЕ ПРОТИВНИКА (ИГРОК ' + opponent().id + ')'"
+          (cellClick)="onShoot($event)" />
+        <div class="board-hint">
+          <span class="blink">↑ КЛИКНИТЕ ДЛЯ ВЫСТРЕЛА ↑</span>
+        </div>
+      </div>
+
+      <div class="board-section own-section">
+        <app-board
+          [board]="currentPlayer().board"
+          [ships]="currentPlayer().ships"
+          [isEnemyBoard]="false"
+          [isInteractive]="false"
+          [label]="'ВАШЕ ПОЛЕ (ИГРОК ' + currentPlayer().id + ')'" />
+      </div>
+    </div>
+  </div>
+}
+
+<!-- GAME OVER -->
+@if (isGameOver()) {
+  <div class="game-container game-over-phase">
+    <div class="winner-screen">
+      <pre class="victory-ascii">
+ ██╗   ██╗ ██████╗  ██████╗
+ ██║   ██║██╔══██╗██╔═══██╗
+ ██║   ██║██████╔╝██║   ██║
+ ╚██╗ ██╔╝██╔══██╗██║   ██║
+  ╚████╔╝ ██║  ██║╚██████╔╝
+   ╚═══╝  ╚═╝  ╚═╝ ╚═════╝</pre>
+      <div class="winner-text">
+        <div class="winner-label">ПОБЕДИТЕЛЬ</div>
+        <div class="winner-name blink">{{ state().winner?.name }}</div>
+        <div class="winner-subtitle">Все корабли противника уничтожены!</div>
+      </div>
+
+      <div class="message-bar">
+        <span class="msg-icon">★</span>
+        <span>{{ state().message }}</span>
+      </div>
+
+      <div class="final-boards">
+        <app-board
+          [board]="state().players[0].board"
+          [ships]="state().players[0].ships"
+          [label]="'ФЛОТ: ' + state().players[0].name" />
+        <app-board
+          [board]="state().players[1].board"
+          [ships]="state().players[1].ships"
+          [label]="'ФЛОТ: ' + state().players[1].name" />
+      </div>
+
+      <button class="retro-btn restart-btn" (click)="resetGame()">
+        ↺ НОВАЯ ИГРА
+      </button>
+    </div>
+  </div>
+}

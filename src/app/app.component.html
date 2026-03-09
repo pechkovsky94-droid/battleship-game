@@ -1,0 +1,24 @@
+<div class="app-shell">
+  <!-- Top status bar -->
+  <div class="status-bar">
+    <span class="status-left">МОРСКОЙ БОЙ v1.0</span>
+    <span class="status-center blink-slow">● СИСТЕМА АКТИВНА ●</span>
+    <span class="status-right">2 PLAYERS</span>
+  </div>
+
+  <!-- Main content -->
+  <main class="app-main">
+    @if (isSetup()) {
+      <app-setup />
+    } @else {
+      <app-game />
+    }
+  </main>
+
+  <!-- Bottom status bar -->
+  <div class="status-bar status-bar-bottom">
+    <span class="status-left">НАВИГАЦИЯ: МЫШЬ</span>
+    <span class="status-center">[■■■■■■■■■□□□□□□□]  56%</span>
+    <span class="status-right">RAM: 640K</span>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+открыть терминал и выполнить команды
+cd /Users/i.merzlyakova/battleship-game
+npm install
+npm start
+
+открыть в бразуере http://localhost:4200/
+

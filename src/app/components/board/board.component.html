@@ -1,0 +1,40 @@
+<div class="board-wrapper">
+  @if (label) {
+    <div class="board-label">[ {{ label }} ]</div>
+  }
+
+  <div class="board-stats">
+    <span class="stat">Кораблей: <strong>{{ getShipCount() }}</strong></span>
+    <span class="separator">|</span>
+    <span class="stat">Потоплено: <strong>{{ getSunkCount() }}</strong></span>
+  </div>
+
+  <div class="board-grid-container">
+    <div class="board-grid" [style.--board-size]="boardSize">
+      <!-- Corner -->
+      <div class="label-cell corner">╔</div>
+
+      <!-- Column labels -->
+      @for (label of colLabels; let i = $index; track i) {
+        <div class="label-cell col-label">{{ label }}</div>
+      }
+
+      <!-- Rows -->
+      @for (row of board; let rowIdx = $index; track rowIdx) {
+        <!-- Row label -->
+        <div class="label-cell row-label">{{ rowLabels[rowIdx] }}</div>
+
+        <!-- Cells -->
+        @for (cell of row; let colIdx = $index; track colIdx) {
+          <div
+            [class]="getCellClass(rowIdx, colIdx)"
+            (click)="onCellClick(rowIdx, colIdx)"
+            (mouseenter)="onCellHover(rowIdx, colIdx)"
+            (mouseleave)="onCellLeave()">
+            <span class="cell-symbol">{{ getCellSymbol(rowIdx, colIdx) }}</span>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

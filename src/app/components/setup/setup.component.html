@@ -1,0 +1,79 @@
+<div class="setup-container">
+  <div class="crt-header">
+    <pre class="ascii-title">
+ ███╗   ███╗ ██████╗ ██████╗ ███████╗██╗  ██╗ ██████╗ ██╗    ██╗
+ ████╗ ████║██╔═══██╗██╔══██╗██╔════╝██║ ██╔╝██╔═══██╗██║    ██║
+ ██╔████╔██║██║   ██║██████╔╝███████╗█████╔╝ ██║   ██║██║    ██║
+ ██║╚██╔╝██║██║   ██║██╔══██╗╚════██║██╔═██╗ ██║   ██║██║    ██║
+ ██║ ╚═╝ ██║╚██████╔╝██║  ██║███████║██║  ██╗╚██████╔╝███████╗██║
+ ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝
+    </pre>
+    <div class="title-subtitle">--- МОРСКОЙ БОЙ v1.0 ---</div>
+    <div class="blink">▮ НАЧАЛО ИГРЫ ▮</div>
+  </div>
+
+  <div class="setup-panel">
+    <div class="section">
+      <div class="section-header">[ РАЗМЕР ПОЛЯ ]</div>
+      <div class="size-options">
+        @for (size of boardSizes; track size) {
+          <button
+            class="retro-btn size-btn"
+            [class.active]="selectedSize() === size"
+            (click)="selectSize(size)">
+            {{ size }}×{{ size }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">[ СОСТАВ ФЛОТА ]</div>
+      <div class="ships-list">
+        @for (cfg of editableConfigs(); track cfg.size; let i = $index) {
+          <div class="ship-row">
+            <div class="ship-info">
+              <span class="ship-visual">
+                @for (cell of getShipVisual(cfg.size); track $index) {
+                  <span class="ship-cell">■</span>
+                }
+              </span>
+              <span class="ship-name">{{ cfg.name }} ({{ cfg.size }}кл.)</span>
+            </div>
+            <div class="ship-counter">
+              <button class="retro-btn counter-btn" (click)="updateCount(i, -1)" [disabled]="cfg.count === 0">◄</button>
+              <span class="count-display">{{ cfg.count }}</span>
+              <button class="retro-btn counter-btn" (click)="updateCount(i, 1)" [disabled]="cfg.count >= getMaxCount(cfg.size)">►</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="fleet-stats">
+        <div class="stat-row">
+          <span>Занято клеток:</span>
+          <span [class.over-limit]="totalShipCells() > maxAllowedCells()">
+            {{ totalShipCells() }} / {{ maxAllowedCells() }}
+          </span>
+        </div>
+        @if (totalShipCells() > maxAllowedCells()) {
+          <div class="error-msg blink">!! ПРЕВЫШЕН ЛИМИТ КОРАБЛЕЙ !!</div>
+        }
+      </div>
+    </div>
+
+    <div class="start-section">
+      <button
+        class="retro-btn start-btn"
+        [disabled]="!isValid()"
+        (click)="startGame()">
+        ▶▶ НАЧАТЬ БОЙ ◀◀
+      </button>
+    </div>
+
+    <div class="footer-info">
+      <div>2 ИГРОКА | ОЧЕРЕДЬ ХОДОВ | СТАРЫЙ ДОБРЫЙ МОРСКОЙ БОЙ</div>
+      <div class="small-text">Управление: мышь / клавиатура</div>
+    </div>
+  </div>
+</div>

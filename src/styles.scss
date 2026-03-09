@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════
+   МОРСКОЙ БОЙ — Old School CRT Terminal Theme
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+/* ─── CSS Variables ─── */
+:root {
+  /* Colors */
+  --color-bg:           #030a03;
+  --color-primary:      #00ff41;
+  --color-secondary:    #00c8ff;
+  --color-accent:       #ffb800;
+  --color-danger:       #ff2222;
+  --color-text:         #c8ffc8;
+  --color-text-dim:     #5a8c5a;
+  --color-border:       #1a4d1a;
+  --color-border-dim:   #0d260d;
+
+  /* Panel */
+  --color-panel-bg:     rgba(0, 20, 0, 0.6);
+  --color-hover-bg:     rgba(0, 255, 65, 0.05);
+
+  /* Board cells */
+  --color-cell-empty:   #010d01;
+  --color-cell-enemy:   #00050a;
+  --color-cell-ship:    #002200;
+  --color-cell-hit:     #1a0000;
+  --color-cell-miss:    #020a02;
+  --color-cell-sunk:    #0d0000;
+  --color-cell-blocked: #000a0f;
+  --color-blocked:      #005577;
+  --color-cell-hover:   rgba(0, 255, 65, 0.08);
+  --color-preview-valid:   rgba(0, 255, 65, 0.12);
+  --color-preview-invalid: rgba(255, 34, 34, 0.12);
+
+  /* Symbol colors */
+  --color-water:       #1a3d1a;
+  --color-water-enemy: #0a1a2a;
+  --color-ship:        #00ff41;
+  --color-hit:         #ff4444;
+  --color-miss:        #00c8ff;
+  --color-sunk:        #ff2222;
+
+  /* Glows */
+  --glow-primary:   0 0 8px #00ff41, 0 0 16px rgba(0,255,65,0.4);
+  --glow-secondary: 0 0 8px #00c8ff, 0 0 16px rgba(0,200,255,0.4);
+  --glow-danger:    0 0 8px #ff2222, 0 0 16px rgba(255,34,34,0.4);
+  --panel-shadow:   0 0 20px rgba(0, 255, 65, 0.1), inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* CRT scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* CRT vignette */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 0;
+  &:hover { background: var(--color-primary); }
+}
+
+/* ─── Typography ─── */
+h1, h2, h3 {
+  font-family: 'VT323', 'Courier New', monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+pre, code {
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+/* ─── Retro Button ─── */
+.retro-btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 8px 16px;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+  white-space: nowrap;
+  outline: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-primary);
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 10px var(--color-primary), inset 0 0 10px rgba(0, 255, 65, 0.1);
+    color: var(--color-primary);
+    text-shadow: var(--glow-primary);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    &::before { opacity: 0.1; }
+  }
+
+  &:focus-visible {
+    outline: 1px dashed var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Blink animations ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes blink-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.8; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+.blink-slow {
+  animation: blink-slow 2s ease-in-out infinite;
+}
+
+/* ─── Utility ─── */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-danger { color: var(--color-danger); }
+.text-dim { color: var(--color-text-dim); }
+
+.glow-primary { text-shadow: var(--glow-primary); }
+.glow-secondary { text-shadow: var(--glow-secondary); }
